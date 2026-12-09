@@ -173,9 +173,47 @@
     });
 
     /* ---------------------------------------------------------
-       Cursor Spotlight on Surface Cards + 3D Tilt (Desktop)
+       Global Cursor Glow + Card Spotlight + 3D Tilt (Desktop)
        --------------------------------------------------------- */
     if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        const cursorGlow = document.getElementById('cursor-glow');
+        if (cursorGlow) {
+            let targetX = -500;
+            let targetY = -500;
+            let currentX = -500;
+            let currentY = -500;
+            let rafId = null;
+
+            const animateGlow = () => {
+                currentX += (targetX - currentX) * 0.16;
+                currentY += (targetY - currentY) * 0.16;
+                cursorGlow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+                if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+                    rafId = requestAnimationFrame(animateGlow);
+                } else {
+                    rafId = null;
+                }
+            };
+
+            window.addEventListener('pointermove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+                if (!cursorGlow.classList.contains('active')) {
+                    currentX = targetX;
+                    currentY = targetY;
+                    cursorGlow.classList.add('active');
+                }
+                if (!rafId) {
+                    rafId = requestAnimationFrame(animateGlow);
+                }
+            }, { passive: true });
+
+            document.addEventListener('pointerleave', () => {
+                cursorGlow.classList.remove('active');
+            });
+        }
+
         document.querySelectorAll('.surface-card').forEach((card) => {
             card.addEventListener('pointermove', (e) => {
                 const r = card.getBoundingClientRect();

@@ -108,6 +108,40 @@ img { display: block; max-width: 100%; }
 }
 
 /* =========================================================
+   Cursor Glow Global (Desktop)
+   ========================================================= */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.16) 0%,
+        rgba(167, 139, 250, 0.06) 36%,
+        transparent 68%
+    );
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0);
+    transition: opacity 0.4s var(--ease);
+    will-change: transform;
+}
+
+.cursor-glow.active {
+    opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
+}
+
+/* =========================================================
    Scroll Progress Bar
    ========================================================= */
 .scroll-progress {
@@ -1313,6 +1347,7 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .cursor-glow { display: none; }
     .reveal, .skill-card, .contact-card, .timeline-node { opacity: 1; transform: none; filter: none; }
     .section::before { transform: translateX(-50%) scaleX(1); }
     *, *::before, *::after {
