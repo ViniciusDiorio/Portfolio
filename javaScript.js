@@ -1,156 +1,301 @@
-const menuIcon = document.querySelector('.menu-icon');
-const navMenu = document.querySelector('.nav-menu');
+(() => {
+    'use strict';
 
-menuIcon.addEventListener('click', () => {
-    menuIcon.classList.toggle('open');
-    navMenu.classList.toggle('active');
-});
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        menuIcon.classList.remove('open');
-        navMenu.classList.remove('active');
+    /* ---------------------------------------------------------
+       Scroll Progress Bar + Timeline Fill + Active Nav
+       --------------------------------------------------------- */
+    const progressEl = document.getElementById('scroll-progress');
+    const timelineEl = document.getElementById('timeline');
+    const timelineFill = document.getElementById('timeline-fill');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = Array.from(navLinks)
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+    const onScroll = () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+        if (progressEl && maxScroll > 0) {
+            progressEl.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+        }
+
+        if (timelineEl && timelineFill) {
+            const rect = timelineEl.getBoundingClientRect();
+            const viewH = window.innerHeight;
+            const pct = Math.max(0, Math.min(1, (viewH * 0.65 - rect.top) / rect.height));
+            timelineFill.style.height = `${pct * 100}%`;
+        }
+
+        if (scrollTop < 160) {
+            navLinks.forEach((a) => a.classList.remove('active'));
+        } else {
+            let current = '';
+            trackedSections.forEach((sec) => {
+                if (sec.getBoundingClientRect().top <= window.innerHeight * 0.38) {
+                    current = `#${sec.id}`;
+                }
+            });
+            navLinks.forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('href') === current);
+            });
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------------------------------------------------------
+       Voltar ao topo garantido
+       --------------------------------------------------------- */
+    document.querySelectorAll('a[href="#topo"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
     });
-});
 
-const iconemenu = document.querySelector('.menu-icon');
+    /* ---------------------------------------------------------
+       Mobile Menu
+       --------------------------------------------------------- */
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
 
-iconemenu.addEventListener('click', () => {
-    iconemenu.classList.toggle('open');
-});
+    const setMenu = (open) => {
+        if (!menuToggle || !navMenu) return;
+        menuToggle.classList.toggle('open', open);
+        navMenu.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    };
 
-window.addEventListener('load', () => {
-    const content = document.querySelector('.hero-content');
-    const image = document.querySelector('.hero-image');
-    
-    content.style.opacity = '0';
-    content.style.transform = 'translateX(-30px)';
-    image.style.opacity = '0';
-    image.style.transform = 'scale(0.8)';
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+        navMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+                setMenu(false);
+                menuToggle.focus();
+            }
+        });
+    }
 
-    setTimeout(() => {
-        content.style.transition = 'all 1s ease-out';
-        content.style.opacity = '1';
-        content.style.transform = 'translateX(0)';
-        
-        image.style.transition = 'all 1s ease-out 0.3s';
-        image.style.opacity = '1';
-        image.style.transform = 'scale(1)';
-    }, 100);
-});
+    /* ---------------------------------------------------------
+       Role Typewriter Rotator
+       --------------------------------------------------------- */
+    const rotatorEl = document.getElementById('role-rotator');
+    const roles = [
+        'Analista de Suporte de TI',
+        'Infraestrutura & Servidores',
+        'Suporte Técnico Avançado',
+        'Desenvolvimento & Automação'
+    ];
 
-const btnSecondary = document.querySelector('.btn-secondary');
-btnSecondary.addEventListener('mouseover', () => {
-    console.log("Mouse sobre o contato!");
-});
+    if (rotatorEl && !reducedMotion) {
+        let roleIdx = 0;
+        let charIdx = roles[0].length;
+        let deleting = true;
 
-(function() {
-    const menu = document.querySelector('.menu-icon');
+        const tick = () => {
+            const word = roles[roleIdx];
+            if (deleting) {
+                charIdx--;
+                rotatorEl.textContent = word.slice(0, charIdx);
+                if (charIdx === 0) {
+                    deleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    setTimeout(tick, 280);
+                    return;
+                }
+                setTimeout(tick, 32);
+            } else {
+                charIdx++;
+                rotatorEl.textContent = word.slice(0, charIdx);
+                if (charIdx === word.length) {
+                    deleting = true;
+                    setTimeout(tick, 2100);
+                    return;
+                }
+                setTimeout(tick, 55);
+            }
+        };
 
-    menu.onclick = () => {
-        menu.classList.toggle('open');
+        setTimeout(tick, 2000);
+    }
+
+    /* ---------------------------------------------------------
+       Interactive Hero Terminal (zero parentheses)
+       --------------------------------------------------------- */
+    const termOutput = document.getElementById('term-output');
+    const cmdChips = document.querySelectorAll('.cmd-chip');
+
+    const terminalViews = {
+        whoami: [
+            { cmd: 'whoami', res: 'Analista de Suporte de TI @ Showcase Pro Tecnologia' },
+            { cmd: 'cat stack.txt', res: 'Linux · Bash · Docker · Python · React · SQL · Redes' },
+            { cmd: 'uptime --career', res: '● 2+ anos em TI | Ciência da Computação · 8º semestre', ok: true }
+        ],
+        stack: [
+            { cmd: 'ls skills/infra', res: 'Linux · Windows · macOS · Bash · Docker · Redes Corporativas' },
+            { cmd: 'ls skills/dev', res: 'Python · React · SQL · Banco de Dados · POO · Git & GitHub' },
+            { cmd: 'ls skills/ops', res: 'Servidores · Hardware · Monitoramento · Segurança Info', ok: true }
+        ],
+        exp: [
+            { cmd: 'git log --career --oneline', res: '2026-Atual  Analista de Suporte de TI — Showcase Pro Tecnologia', ok: true },
+            { cmd: 'git show prev', res: '2024-2026   Auxiliar Técnico · ex-Estagiário — DJ Locação' },
+            { cmd: 'cat grad.txt', res: 'UNIP — Ciência da Computação · Conclusão em 12/2026' }
+        ],
+        certs: [
+            { cmd: 'cat cisco.certs', res: 'Introdução à Cibersegurança · Ethical Hacker · Defesa de Redes', ok: true },
+            { cmd: 'cat idiomas.txt', res: 'Inglês Intermediário — Cultura Inglesa · Young Intermediate 3' },
+            { cmd: 'cat cursos.txt', res: 'SQL & BD · Python & Java OO · Excel · Manutenção de Hardware' }
+        ]
+    };
+
+    const renderTerminal = (key) => {
+        if (!termOutput || !terminalViews[key]) return;
+        termOutput.innerHTML = terminalViews[key]
+            .map(
+                (item) =>
+                    `<div class="term-line"><span class="prompt">$</span> ${item.cmd}</div>` +
+                    `<div class="term-res${item.ok ? ' ok' : ''}">${item.res}</div>`
+            )
+            .join('');
+    };
+
+    cmdChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            cmdChips.forEach((c) => c.classList.toggle('active', c === chip));
+            renderTerminal(chip.dataset.cmd);
+        });
+    });
+
+    /* ---------------------------------------------------------
+       Subtle 3D Tilt on Atuação Cards (Desktop only)
+       --------------------------------------------------------- */
+    if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.transform = '';
+            });
+        });
+    }
+
+    /* ---------------------------------------------------------
+       Skills Filter with Sliding Indicator
+       --------------------------------------------------------- */
+    const filterBar = document.querySelector('.filter-bar');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterIndicator = document.getElementById('filter-indicator');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    const moveIndicator = (btn) => {
+        if (!filterIndicator || !filterBar || !btn) return;
+        const barRect = filterBar.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        filterIndicator.style.width = `${btnRect.width}px`;
+        filterIndicator.style.transform = `translateX(${btnRect.left - barRect.left}px)`;
+    };
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const cat = btn.dataset.filter;
+            filterBtns.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
+            moveIndicator(btn);
+
+            skillCards.forEach((card) => {
+                const show = cat === 'all' || card.dataset.cat === cat;
+                card.classList.toggle('is-hidden', !show);
+            });
+        });
+    });
+
+    const activeFilter = document.querySelector('.filter-btn.active');
+    if (activeFilter) {
+        requestAnimationFrame(() => moveIndicator(activeFilter));
+        window.addEventListener('resize', () => {
+            const current = document.querySelector('.filter-btn.active');
+            if (current) moveIndicator(current);
+        });
+    }
+
+    /* ---------------------------------------------------------
+       Native Project Detail Modals (All 5 Projects)
+       --------------------------------------------------------- */
+    document.querySelectorAll('[data-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const modal = document.getElementById(trigger.dataset.modal);
+            if (modal && typeof modal.showModal === 'function') {
+                modal.showModal();
+            }
+        });
+    });
+
+    document.querySelectorAll('.proj-modal').forEach((modal) => {
+        const closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.close();
+        });
+    });
+
+    /* ---------------------------------------------------------
+       Copy Email + Toast
+       --------------------------------------------------------- */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+
+    document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const val = btn.dataset.copy;
+            if (!val) return;
+            try {
+                await navigator.clipboard.writeText(val);
+            } catch {
+                // fallback silently
+            }
+            showToast('E-mail copiado!');
+        });
+    });
+
+    /* ---------------------------------------------------------
+       Scroll Reveal
+       --------------------------------------------------------- */
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+    } else {
+        reveals.forEach((el) => el.classList.add('in'));
     }
 })();
-
-const observerOptions = {
-    threshold: 0.3
-};
-
-
-
-
-// Configurações do observador de scroll para a seção de habilidades
-const skillsObserverSettings = {
-    threshold: 0.2
-};
-
-const skillsScrollObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            // Efeito de cascata: cada card aparece com um pequeno delay
-            setTimeout(() => {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }, index * 50); 
-            
-            // Para de observar após animar pela primeira vez
-            skillsScrollObserver.unobserve(entry.target);
-        }
-    });
-}, skillsObserverSettings);
-
-// Aplica o observer em todos os cards de habilidades
-document.querySelectorAll('.skill-card').forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "all 0.5s ease-out";
-    skillsScrollObserver.observe(card);
-});
-
-
-
-
-
-
-
-
-
-
-const revealOnScroll = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        }
-    });
-}, observerOptions);
-
-const aboutContainer = document.querySelector('.about-container');
-if (aboutContainer) {
-    revealOnScroll.observe(aboutContainer);
-}
-
-const contactCards = document.querySelectorAll('.contact-card');
-
-const revealContacts = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }, index * 150); 
-        }
-    });
-}, { threshold: 0.2 });
-
-contactCards.forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'all 0.6s ease-out';
-    revealContacts.observe(card);
-});
-
-
-
-
-/* Animação de scroll para as seções About, Projects */
-window.addEventListener('scroll', () => {
-    // CORREÇÃO: Todos os seletores devem estar dentro de uma única string, separados por vírgula.
-    // Também adicionei o ponto (.) que faltava no 'projects-section'
-    const elementos = document.querySelectorAll('.about-section, .skills-section, .projects-section');
-    
-    elementos.forEach(elemento => {
-        const rect = elemento.getBoundingClientRect();
-        const alturaJanela = window.innerHeight;
-        
-        // Verifica se o topo do elemento entrou 20% abaixo do topo da tela
-        const estaVisivel = (rect.top < alturaJanela * 0.8) && (rect.bottom > 0);
-
-        if (estaVisivel) {
-            elemento.classList.add('show');
-        } else {
-            elemento.classList.remove('show');
-        }
-    });
-});
-
-

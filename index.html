@@ -1,274 +1,864 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Vinicius</title>
+    <meta name="description" content="Portfólio de Vinicius Diório Buzetti — Suporte e Infraestrutura de TI, Linux, Redes, Servidores e Desenvolvimento.">
+    <meta name="theme-color" content="#0b0914">
+    <title>Vinicius Diório | Portfólio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body id="topo">
+    <!-- Barra de progresso de leitura -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    
-<!-- Header -->
-    <nav class="navbar">
-    <div class="logo">Portfólio</div>
-    
-    <ul class="nav-menu">
-        <li><a href="#about">Sobre mim</a></li>
-        <li><a href="#skills">Habilidades</a></li>
-        <li><a href="#projects">Projetos</a></li>
-        <li><a href="#contatos">Contatos</a></li>
-        
-    </ul>
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Navegação principal">
+            <a href="#topo" class="brand">
+                <span class="brand-glyph">&gt;_</span>
+                <span>Vinicius<span class="brand-dot">.</span></span>
+            </a>
 
-    <div class="menu-icon">
-        <span></span><span></span><span></span><span></span>
-    </div>
-</nav>
-<!-- Apresentação -->
-    <main class="hero">
-        <div class="hero-content">
-            <p class="greeting">Olá, eu sou o</p>
-            <h1 class="name">Vinicius!</h1>
-            <p class="role">Desenvolvedor &nbsp; WEB | Python | SQL | Java | Hardware</p>
-            
-            <div class="cta-buttons">
-                <a href="CurriculoAtualizado2026.pdf" download="CurrículoViniciusDiorio.pdf" class="btn btn-primary">Download CV</a>
-                <a href="#contatos" class="btn btn-secondary">Entrar em contato</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#atuacao" class="nav-link">Atuação</a></li>
+                <li><a href="#trajetoria" class="nav-link">Trajetória</a></li>
+                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+                <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                <li><a href="#formacao" class="nav-link">Formação</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+                <li class="mobile-only-cv">
+                    <a href="Curriculo_Vinicius_Diorio_Buzetti.pdf" download="Curriculo_Vinicius_Diorio_Buzetti.pdf" class="btn btn-primary btn-sm">
+                        Download CV
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="Curriculo_Vinicius_Diorio_Buzetti.pdf" download="Curriculo_Vinicius_Diorio_Buzetti.pdf" class="btn btn-outline btn-sm desktop-cv">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>CV</span>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-        </div>
+        </nav>
+    </header>
 
-        <div class="hero-image">
-            <div class="image-wrapper">
-                <img src="ImagensPortfolio/FotoPerfil.jpeg" alt="Sua Foto">
+    <main>
+        <!-- =====================================================
+             HERO — Tipografia + Terminal Interativo
+             ===================================================== -->
+        <section class="hero container">
+            <div class="hero-left reveal">
+                <div class="hero-tag">
+                    <span class="tag-dot" aria-hidden="true"></span>
+                    <span>Ciência da Computação · 8º semestre</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Vinicius<br>
+                    <span class="purple-accent">Diório Buzetti</span>
+                </h1>
+
+                <div class="role-rotator" aria-live="polite">
+                    <span class="rotator-prefix">~/</span>
+                    <span class="rotator-text" id="role-rotator">Analista de Suporte de TI</span>
+                    <span class="rotator-cursor" aria-hidden="true"></span>
+                </div>
+
+                <p class="hero-desc">
+                    Suporte, infraestrutura de TI e automações voltadas à estabilidade operacional e à otimização de rotinas.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="Curriculo_Vinicius_Diorio_Buzetti.pdf" download="Curriculo_Vinicius_Diorio_Buzetti.pdf" class="btn btn-primary">
+                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Download CV</span>
+                    </a>
+                    <a href="#projetos" class="btn btn-secondary">
+                        <span>Ver Projetos</span>
+                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="hero-links">
+                    <a href="https://www.linkedin.com/in/viniciusbuzetti" target="_blank" rel="noopener noreferrer" class="quick-link">
+                        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/ViniciusDiorio" target="_blank" rel="noopener noreferrer" class="quick-link">
+                        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                    <button type="button" class="quick-link copy-email-btn" data-copy="vinicius.diorio@hotmail.com">
+                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <span>E-mail</span>
+                    </button>
+                </div>
             </div>
-        </div>
+
+            <!-- Interactive Terminal Visual -->
+            <div class="hero-right reveal reveal-d1">
+                <div class="terminal" aria-label="Terminal interativo de apresentação">
+                    <div class="terminal-bar">
+                        <div class="term-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="term-name">vinicius@linux: ~</span>
+                        <span class="term-badge">bash</span>
+                    </div>
+
+                    <div class="terminal-screen" id="term-output">
+                        <div class="term-line"><span class="prompt">$</span> whoami</div>
+                        <div class="term-res">Analista de Suporte de TI @ Showcase Pro Tecnologia</div>
+                        <div class="term-line"><span class="prompt">$</span> cat stack.txt</div>
+                        <div class="term-res">Linux · Bash · Docker · Python · React · SQL · Redes</div>
+                        <div class="term-line"><span class="prompt">$</span> uptime --career</div>
+                        <div class="term-res ok">● 2+ anos em TI | Ciência da Computação · 8º semestre</div>
+                    </div>
+
+                    <div class="terminal-cmds" aria-label="Comandos rápidos">
+                        <button type="button" class="cmd-chip active" data-cmd="whoami">whoami</button>
+                        <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
+                        <button type="button" class="cmd-chip" data-cmd="exp">exp</button>
+                        <button type="button" class="cmd-chip" data-cmd="certs">certs</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ATUAÇÃO — 3 Cards Padronizados com Tilt 3D
+             ===================================================== -->
+        <section class="section container" id="atuacao">
+            <div class="sec-head reveal">
+                <span class="sec-kicker">Atuação</span>
+                <h2 class="sec-title">Frentes de Atuação</h2>
+            </div>
+
+            <div class="pillars-grid">
+                <article class="surface-card pillar-card tilt-card reveal">
+                    <div class="pillar-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8"/>
+                                <path d="M12 17v4"/>
+                                <path d="m7 9 2 2-2 2"/>
+                                <path d="M12 13h4"/>
+                            </svg>
+                        </div>
+                        <span class="pillar-index">01</span>
+                    </div>
+                    <h3>Suporte & Sistemas</h3>
+                    <p>Administração e diagnóstico de sistemas operacionais, análise de logs e sustentação de redes corporativas.</p>
+                </article>
+
+                <article class="surface-card pillar-card tilt-card reveal reveal-d1">
+                    <div class="pillar-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="7" rx="2"/>
+                                <rect x="2" y="14" width="20" height="7" rx="2"/>
+                                <circle cx="6.5" cy="6.5" r="1" fill="currentColor"/>
+                                <circle cx="6.5" cy="17.5" r="1" fill="currentColor"/>
+                                <path d="M11 6.5h6"/>
+                                <path d="M11 17.5h6"/>
+                            </svg>
+                        </div>
+                        <span class="pillar-index">02</span>
+                    </div>
+                    <h3>Infraestrutura & Servidores</h3>
+                    <p>Manutenção preventiva e corretiva de servidores, ambientes em containers e monitoramento contínuo de ativos.</p>
+                </article>
+
+                <article class="surface-card pillar-card tilt-card reveal reveal-d2">
+                    <div class="pillar-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m18 16 4-4-4-4"/>
+                                <path d="m6 8-4 4 4 4"/>
+                                <path d="m14.5 4-5 16"/>
+                            </svg>
+                        </div>
+                        <span class="pillar-index">03</span>
+                    </div>
+                    <h3>Código & Automação</h3>
+                    <p>Desenvolvimento de aplicações e rotinas automatizadas para agilizar operações e reduzir falhas recorrentes.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TRAJETÓRIA — Timeline Vertical Roxa com Progresso no Scroll
+             ===================================================== -->
+        <section class="section container" id="trajetoria">
+            <div class="sec-head reveal">
+                <span class="sec-kicker">Experiência</span>
+                <h2 class="sec-title">Trajetória Profissional</h2>
+            </div>
+
+            <div class="timeline" id="timeline">
+                <div class="timeline-track" aria-hidden="true">
+                    <div class="timeline-fill" id="timeline-fill"></div>
+                </div>
+
+                <article class="timeline-item reveal">
+                    <div class="timeline-node is-current" aria-hidden="true"></div>
+                    <div class="surface-card timeline-card">
+                        <div class="tl-meta">
+                            <span class="tl-badge">Atual</span>
+                            <span class="tl-date">04/2026 — Atual</span>
+                        </div>
+                        <h3>Analista de Suporte de TI</h3>
+                        <p class="tl-company">Showcase Pro Tecnologia</p>
+                        <ul class="tl-list">
+                            <li>Diagnóstico e resolução de falhas em sistemas operacionais com análise de logs, drivers e serviços.</li>
+                            <li>Manutenção preventiva e corretiva de servidores, monitoramento da infraestrutura e suporte a sistemas críticos em produção.</li>
+                            <li>Criação de automações para otimizar rotinas recorrentes e agilizar processos internos de TI.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Linux</span>
+                            <span>Bash Script</span>
+                            <span>Servidores</span>
+                            <span>Monitoramento</span>
+                            <span>Broadcast Linux</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-item reveal reveal-d1">
+                    <div class="timeline-node" aria-hidden="true"></div>
+                    <div class="surface-card timeline-card">
+                        <div class="tl-meta">
+                            <span class="tl-date">03/2024 — 04/2026</span>
+                        </div>
+                        <h3>Auxiliar Técnico · ex-Estagiário</h3>
+                        <p class="tl-company">DJ Locação</p>
+                        <ul class="tl-list">
+                            <li>Suporte técnico presencial e diagnóstico em clientes empresariais.</li>
+                            <li>Configuração, montagem e manutenção de computadores, notebooks, totens e equipamentos de rede.</li>
+                            <li>Otimização das rotinas de laboratório e expedição, reduzindo o tempo de resposta aos clientes.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Suporte Presencial</span>
+                            <span>Hardware</span>
+                            <span>Redes</span>
+                            <span>SLA</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             HABILIDADES — Ícones Vetoriais Padronizados + Grade 6x3
+             ===================================================== -->
+        <section class="section container" id="habilidades">
+            <div class="sec-head reveal">
+                <span class="sec-kicker">Competências</span>
+                <h2 class="sec-title">Habilidades Técnicas</h2>
+            </div>
+
+            <div class="filter-bar reveal" role="tablist" aria-label="Filtrar habilidades por categoria">
+                <div class="filter-indicator" id="filter-indicator" aria-hidden="true"></div>
+                <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Todas</button>
+                <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="infra">Infra & SO</button>
+                <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="dev">Dev & Web</button>
+                <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="servidores">Servidores & Hardware</button>
+                <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="gestao">Gestão & Segurança</button>
+            </div>
+
+            <div class="skills-grid" id="skills-grid">
+                <!-- Infra & SO (5) -->
+                <div class="surface-card skill-card" data-cat="infra">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Linux</span>
+                    <span class="sk-sub">Intermediário</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="infra">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+                            <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+                            <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+                            <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Windows & macOS</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="infra">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><line x1="13" y1="15" x2="17" y2="15"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Bash / Shell</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="infra">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 12.5c-1.2-.8-2.6-.7-3.4-.3-.3-1.4-1.2-2.2-1.2-2.2s-1.1 1.2-.8 2.9c-.6.3-1.4.6-2.6.6H2c0 3.7 2.4 7 6.8 7 5.5 0 9.6-2.9 11.4-7.1.9.1 1.6-.2 1.8-.9z"/>
+                            <rect x="5" y="9" width="2.5" height="2.5"/><rect x="8.5" y="9" width="2.5" height="2.5"/><rect x="12" y="9" width="2.5" height="2.5"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Docker</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="infra">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Redes Corporativas</span>
+                </div>
+
+                <!-- Dev & Web (5) -->
+                <div class="surface-card skill-card" data-cat="dev">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3c-3 0-4 1.2-4 3v2h5v1H6c-1.8 0-3 1.2-3 4s1.2 4 3 4h2v-2c0-1.5 1-2.5 2.5-2.5h4c1.4 0 2.5-1 2.5-2.5V6c0-1.8-1.2-3-5-3z"/>
+                            <path d="M12 21c3 0 4-1.2 4-3v-2h-5v-1h7c1.8 0 3-1.2 3-4s-1.2-4-3-4h-2v2c0 1.5-1 2.5-2.5 2.5h-4C8.1 11.5 7 12.5 7 14v4c0 1.8 1.2 3 5 3z"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Python</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="dev">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4.2"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">React</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="dev">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+                            <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">SQL & Bancos</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="dev">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Programação OO</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="dev">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Git & GitHub</span>
+                </div>
+
+                <!-- Servidores & Hardware (4) -->
+                <div class="surface-card skill-card" data-cat="servidores">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Servidores</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="servidores">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <rect x="9" y="9" width="6" height="6"/>
+                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Hardware</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="servidores">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Diagnóstico Campo</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="servidores">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Broadcast Linux</span>
+                </div>
+
+                <!-- Gestão & Segurança (4) -->
+                <div class="surface-card skill-card" data-cat="gestao">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Monitoramento</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="gestao">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Gestão de SLA</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="gestao">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Segurança Info</span>
+                </div>
+
+                <div class="surface-card skill-card" data-cat="gestao">
+                    <div class="sk-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M3 15h18M9 3v18"/>
+                        </svg>
+                    </div>
+                    <span class="sk-name">Excel</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PROJETOS — Todos abrem Modal de Detalhes + Botão Ir ao Projeto
+             ===================================================== -->
+        <section class="section container" id="projetos">
+            <div class="sec-head reveal">
+                <span class="sec-kicker">Portfólio</span>
+                <h2 class="sec-title">Projetos</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <button type="button" class="surface-card project-card shine-card reveal" data-modal="modal-monitor">
+                    <div class="proj-cover proj-cover-code" aria-hidden="true">
+                        <div class="code-preview">
+                            <span>01</span> <em># limpeza preventiva &amp; monitor</em><br>
+                            <span>02</span> <b>pipeline</b> --check export_video<br>
+                            <span>03</span> <b>cleanup</b> --schedule auto<br>
+                            <span>04</span> <strong class="code-ok">STATUS: 0 DOWNTIME</strong>
+                        </div>
+                        <span class="proj-pill pill-internal">Projeto Interno</span>
+                    </div>
+                    <div class="proj-info">
+                        <h3>Monitoramento Web & Servidores</h3>
+                        <p>Automação de limpeza preventiva e monitoramento de exportação de vídeo em produção.</p>
+                        <div class="proj-footer">
+                            <div class="tags">
+                                <span>Python</span>
+                                <span>Full-Stack</span>
+                                <span>Linux</span>
+                            </div>
+                            <span class="proj-more">Ver detalhes →</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Projeto 2 -->
+                <button type="button" class="surface-card project-card shine-card reveal reveal-d1" data-modal="modal-biometric">
+                    <div class="proj-cover">
+                        <img src="ImagensPortfolio/BiometricAuthentication.jpeg" alt="Biometric Authentication" loading="lazy" decoding="async">
+                        <span class="proj-pill">GitHub</span>
+                    </div>
+                    <div class="proj-info">
+                        <h3>Biometric Authentication</h3>
+                        <p>Autenticação biométrica e controle de acesso seguro para validação de identidade.</p>
+                        <div class="proj-footer">
+                            <div class="tags">
+                                <span>Segurança</span>
+                                <span>Biometria</span>
+                                <span>Python</span>
+                            </div>
+                            <span class="proj-more">Ver detalhes →</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Projeto 3 -->
+                <button type="button" class="surface-card project-card shine-card reveal reveal-d2" data-modal="modal-flappy">
+                    <div class="proj-cover">
+                        <img src="ImagensPortfolio/Flappy World.jpeg" alt="Flappy World" loading="lazy" decoding="async">
+                        <span class="proj-pill">GitHub</span>
+                    </div>
+                    <div class="proj-info">
+                        <h3>Flappy World</h3>
+                        <p>Jogo 2D interativo com física de colisão e pontuação dinâmica.</p>
+                        <div class="proj-footer">
+                            <div class="tags">
+                                <span>Game Dev</span>
+                                <span>POO</span>
+                            </div>
+                            <span class="proj-more">Ver detalhes →</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Projeto 4 -->
+                <button type="button" class="surface-card project-card shine-card reveal" data-modal="modal-number">
+                    <div class="proj-cover">
+                        <img src="ImagensPortfolio/NumberOrder.jpeg" alt="Number Order" loading="lazy" decoding="async">
+                        <span class="proj-pill">GitHub</span>
+                    </div>
+                    <div class="proj-info">
+                        <h3>Number Order</h3>
+                        <p>Aplicação de ordenação numérica focada em lógica e estruturas de dados.</p>
+                        <div class="proj-footer">
+                            <div class="tags">
+                                <span>Algoritmos</span>
+                                <span>Lógica</span>
+                            </div>
+                            <span class="proj-more">Ver detalhes →</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Projeto 5 -->
+                <button type="button" class="surface-card project-card shine-card reveal reveal-d1" data-modal="modal-agente">
+                    <div class="proj-cover">
+                        <img src="ImagensPortfolio/AgenteIA.jpeg" alt="Agente IA WhatsApp" loading="lazy" decoding="async">
+                        <span class="proj-pill pill-internal">Automação</span>
+                    </div>
+                    <div class="proj-info">
+                        <h3>Agente IA WhatsApp</h3>
+                        <p>Fluxo automatizado de atendimento inteligente com IA e orquestração.</p>
+                        <div class="proj-footer">
+                            <div class="tags">
+                                <span>IA</span>
+                                <span>n8n</span>
+                                <span>Automação</span>
+                            </div>
+                            <span class="proj-more">Ver detalhes →</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FORMAÇÃO & CERTIFICAÇÕES — Grade 2x2 Contextualizada
+             ===================================================== -->
+        <section class="section container" id="formacao">
+            <div class="sec-head reveal">
+                <span class="sec-kicker">Qualificações</span>
+                <h2 class="sec-title">Formação & Certificações</h2>
+            </div>
+
+            <div class="creds-grid">
+                <article class="surface-card cred-card reveal">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <h3>Formação Acadêmica</h3>
+                    <div class="cred-row">
+                        <strong>Bacharelado em Ciência da Computação</strong>
+                        <span>Universidade Paulista — UNIP · 8º semestre · Conclusão em 12/2026</span>
+                    </div>
+                    <div class="cred-row">
+                        <strong>Ensino Médio Completo</strong>
+                        <span>SESI Jundiaí CE-409 · Concluído em 2022</span>
+                    </div>
+                </article>
+
+                <article class="surface-card cred-card reveal reveal-d1">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Certificações Cisco</h3>
+                    <p class="cred-desc">Formação pela Cisco Networking Academy em segurança defensiva e proteção de redes.</p>
+                    <div class="tags">
+                        <span>Introdução à Cibersegurança</span>
+                        <span>Ethical Hacker</span>
+                        <span>Defesa de Redes Corporativas</span>
+                    </div>
+                </article>
+
+                <article class="surface-card cred-card reveal">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                        </svg>
+                    </div>
+                    <h3>Cursos de Extensão</h3>
+                    <p class="cred-desc">Especializações práticas em programação, dados e infraestrutura.</p>
+                    <div class="tags">
+                        <span>SQL & Bancos de Dados</span>
+                        <span>Python OO</span>
+                        <span>Java OO</span>
+                        <span>Microsoft Excel</span>
+                        <span>Manutenção de Hardware</span>
+                    </div>
+                </article>
+
+                <article class="surface-card cred-card reveal reveal-d1">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>Idiomas</h3>
+                    <div class="cred-row">
+                        <strong>Inglês — Intermediário</strong>
+                        <span>Cultura Inglesa · Young Intermediate 3</span>
+                    </div>
+                    <div class="tags">
+                        <span>Leitura Técnica</span>
+                        <span>Conversação</span>
+                        <span>Vivência Internacional</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             CONTATO
+             ===================================================== -->
+        <section class="section container" id="contato">
+            <div class="surface-card contact-box reveal">
+                <div class="sec-head compact">
+                    <span class="sec-kicker">Canais</span>
+                    <h2 class="sec-title">Contato</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <a href="mailto:vinicius.diorio@hotmail.com" class="contact-inner">
+                            <div class="contact-ic">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                            </div>
+                            <h3>E-mail</h3>
+                            <p>vinicius.diorio@hotmail.com</p>
+                        </a>
+                        <button type="button" class="copy-chip copy-email-btn" data-copy="vinicius.diorio@hotmail.com">Copiar e-mail</button>
+                    </div>
+
+                    <a href="https://www.linkedin.com/in/viniciusbuzetti" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-ic">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>@viniciusbuzetti</p>
+                    </a>
+
+                    <a href="https://github.com/ViniciusDiorio" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-ic">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>@ViniciusDiorio</p>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <footer class="footer container">
+        <span>© 2026 Vinicius Diório Buzetti</span>
+        <a href="#topo">Voltar ao topo ↑</a>
+    </footer>
 
-<!-- Sobre mim -->
-
-    <section class="about-section" id="about">
-    <div class="about-container reveal-left">
-        <h2 class="about-title">Sobre mim</h2>
-        <p class="about-text">
-            Sou desenvolvedor focado em desenvolvimento web e na automação de processos, transformando desafios técnicos em aplicações de alto desempenho. Minha abordagem combina a construção de sistemas robustos com a otimização de fluxos de trabalho, garantindo que cada linha de código contribua para uma solução ágil, escalável e livre de tarefas repetitivas.
-
-        <br><br>Reconheço que a tecnologia evolui rapidamente, por isso mantenho um compromisso contínuo com o aprendizado. Encaro cada projeto como uma oportunidade para dominar novas ferramentas e arquiteturas, aplicando o que há de mais moderno na TI para entregar projetos que unem código limpo e impacto real.
-        </p>
-    </div>
-</section>
-
-
-
-<!-- Habilidades -->
-<section class="skills-section" id="skills">
-    <h2 class="section-title-skills">Habilidades & Competências</h2>
-    <div class="skills-grid">
-        <div class="skill-card" data-tech="python">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/Python.png" alt="Python" style="width:40px; height:40px;">
+    <!-- =====================================================
+         MODAIS NATIVOS DE DETALHES DOS 5 PROJETOS
+         ===================================================== -->
+    <dialog class="proj-modal" id="modal-monitor" aria-labelledby="modal-monitor-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <span class="tl-badge">Projeto Interno</span>
+                <button type="button" class="modal-close" aria-label="Fechar">✕</button>
             </div>
-            <h4>Python</h4>
-        </div>
-        <div class="skill-card" data-tech="cpp">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/C++.png" alt="C++" style="width:40px; height:40px;">
+            <h3 id="modal-monitor-title">Monitoramento Web & Manutenção de Servidores</h3>
+            <p>Sistema desenvolvido para automatizar a limpeza preventiva de servidores e monitorar processos críticos de exportação de vídeo em produção, evitando indisponibilidades.</p>
+            <ul class="tl-list">
+                <li>Rotinas preventivas automatizadas sem intervenção manual.</li>
+                <li>Acompanhamento contínuo da disponibilidade dos processos em produção.</li>
+            </ul>
+            <div class="tags">
+                <span>Python</span>
+                <span>Full-Stack</span>
+                <span>Linux</span>
+                <span>Automação</span>
             </div>
-            <h4>C++</h4>
-        </div>
-        <div class="skill-card" data-tech="java">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/Java.png" alt="Java" style="width:40px; height:40px;">
-            </div>
-            <h4>Java</h4>
-        </div>
-        <div class="skill-card" data-tech="js">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/JavaScript.png" alt="JavaScript" style="width:40px; height:40px;">
-            </div>
-            <h4>JavaScript</h4>
-        </div>
-        <div class="skill-card" data-tech="html-css">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/HTML.png" alt="HTML & CSS" style="width:40px; height:40px;">
-            </div>
-            <h4>HTML & CSS</h4>
-        </div>
-
-        <div class="skill-card" data-tech="hardware">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/Hardware.png" alt="Hardware" style="width:40px; height:40px;">
-            </div>
-            <h4>Hardware</h4>
-        </div>
-
-        <div class="skill-card" data-tech="redes">
-            <div class="skill-icon">🌐</div>
-            <h4>Redes</h4>
-        </div>
-
-        <div class="skill-card" data-tech="windows">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/Windows.png" alt="Sistemas Operacionais" style="width:40px; height:40px;">
-            </div>
-            <h4>Sistemas Operacionais</h4>
-        </div>
-
-        <div class="skill-card" data-tech="excel">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/ExcelPNG.png" alt="Excel Avançado" style="width:40px; height:40px;">
-            </div>
-            <h4>Excel Avançado</h4>
-        </div>
-
-        <div class="skill-card" data-tech="office">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/PacoteOffice.png" alt="Pacote Office" style="width:40px; height:40px;">
-            </div>
-            <h4>Pacote Office</h4>
-        </div>
-
-        <div class="skill-card" data-tech="SQL">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/SQL.png" alt="SQL" style="width:40px; height:40px;">
-            </div>
-            <h4>SQL</h4>
-        </div>
-
-        <div class="skill-card" data-tech="SQLite">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/SQLite.png" alt="SQLite" style="width:40px; height:40px;">
-            </div>
-            <h4>SQLite</h4>
-        </div>    
-
-        <div class="skill-card" data-tech="DefRedes">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/DefRedes.png" alt="Defesa de Redes" style="width:40px; height:40px;">
-            </div>
-            <h4>Defesa de Redes</h4>
-        </div>
-
-        <div class="skill-card" data-tech="VSCode">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/VSCode.png" alt="VSCode" style="width:40px; height:40px;">
-            </div>
-            <h4>VSCode</h4>
-        </div>
-
-        <div class="skill-card" data-tech="english">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/English.png" alt="Inglês Avançado" style="width:40px; height:40px;">
-            </div>
-            <h4>Inglês Avançado</h4>
-        </div>
-
-        <div class="skill-card" data-tech="english">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/n8n.png" alt="N8N" style="width:40px; height:40px;">
-            </div>
-            <h4>N8N</h4>
-        </div>
-
-        <div class="skill-card" data-tech="english">
-            <div class="skill-icon">
-                <img src="ImagensPortfolio/CyberSec.png" alt="CyberSegurança" style="width:40px; height:40px;">
-            </div>
-            <h4>CyberSegurança</h4>
-        </div>
-
-    </div>
-</section>
-
-
-
-
-<!-- Projetos -->
-<section class="projects-section" id="projects">
-    <h2 class="section-title-center">Projetos</h2>
-    <h3 class="projects-subtitle">Destaques</h3>
-    <div class="projects-grid">
-
-        <a href="https://github.com/ViniciusDiorio/FlappyWorld" target="_blank">
-        <div class="project-card" style="background-image: url('ImagensPortfolio/Flappy\ World.jpeg');">
-            <div class="project-overlay">
-                <div class="project-info" id="FlappyWorld">
-                    <h3>    
-                        Flappy &nbsp;World
-                    </h3>
-                </div>
+            <div class="modal-actions">
+                <span class="modal-private">Repositório privado · uso corporativo</span>
             </div>
         </div>
-        </a>
+    </dialog>
 
-        <a href="https://github.com/ViniciusDiorio/BiometricAuthentication" target="_blank">
-        <div class="project-card" style="background-image: url('ImagensPortfolio/BiometricAuthentication.jpeg');">
-            <div class="project-overlay">
-                <div class="project-info">
-                    <h3>Biometric&nbsp; Authentication</h3>
-                </div>
+    <dialog class="proj-modal" id="modal-biometric" aria-labelledby="modal-biometric-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <span class="tl-badge">GitHub</span>
+                <button type="button" class="modal-close" aria-label="Fechar">✕</button>
+            </div>
+            <img src="ImagensPortfolio/BiometricAuthentication.jpeg" alt="Biometric Authentication" class="modal-thumb">
+            <h3 id="modal-biometric-title">Biometric Authentication</h3>
+            <p>Aplicação voltada à autenticação biométrica e controle de acesso seguro para validação de identidade em sistemas.</p>
+            <ul class="tl-list">
+                <li>Fluxo de verificação biométrica focado em segurança de acesso.</li>
+                <li>Arquitetura modular com código documentado e disponível no GitHub.</li>
+            </ul>
+            <div class="tags">
+                <span>Segurança</span>
+                <span>Biometria</span>
+                <span>Python</span>
+            </div>
+            <div class="modal-actions">
+                <a href="https://github.com/ViniciusDiorio/BiometricAuthentication" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    Ir ao projeto ↗
+                </a>
             </div>
         </div>
-        </a>
+    </dialog>
 
-        <a href="https://github.com/ViniciusDiorio/NumberOrder" target="_blank">
-        <div class="project-card" style="background-image: url('ImagensPortfolio/NumberOrder.jpeg');">
-            <div class="project-overlay">
-                <div class="project-info">
-                 
-                    <h3>Number &nbsp;Order</h3>
-                </div>
+    <dialog class="proj-modal" id="modal-flappy" aria-labelledby="modal-flappy-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <span class="tl-badge">GitHub</span>
+                <button type="button" class="modal-close" aria-label="Fechar">✕</button>
+            </div>
+            <img src="ImagensPortfolio/Flappy World.jpeg" alt="Flappy World" class="modal-thumb">
+            <h3 id="modal-flappy-title">Flappy World</h3>
+            <p>Jogo 2D interativo desenvolvido com foco em física de colisão, controle de loop gráfico e pontuação dinâmica.</p>
+            <ul class="tl-list">
+                <li>Detecção de colisões e gravidade aplicadas em tempo real.</li>
+                <li>Estrutura orientada a objetos para controle de fases e placar.</li>
+            </ul>
+            <div class="tags">
+                <span>Game Dev</span>
+                <span>POO</span>
+                <span>Lógica</span>
+            </div>
+            <div class="modal-actions">
+                <a href="https://github.com/ViniciusDiorio/FlappyWorld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    Ir ao projeto ↗
+                </a>
             </div>
         </div>
-        </a>
+    </dialog>
 
-        <div class="project-card" style="background-image: url('ImagensPortfolio/AgenteIA.jpeg');">
-            <div class="project-overlay">
-                <div class="project-info">
-                    <h3>Agente&nbsp; IA &nbsp; Whatsapp </h3>
-                </div>
+    <dialog class="proj-modal" id="modal-number" aria-labelledby="modal-number-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <span class="tl-badge">GitHub</span>
+                <button type="button" class="modal-close" aria-label="Fechar">✕</button>
+            </div>
+            <img src="ImagensPortfolio/NumberOrder.jpeg" alt="Number Order" class="modal-thumb">
+            <h3 id="modal-number-title">Number Order</h3>
+            <p>Aplicação voltada à ordenação numérica e manipulação de conjuntos de dados com foco em eficiência algorítmica.</p>
+            <ul class="tl-list">
+                <li>Implementação prática de lógica de ordenação e validação de entradas.</li>
+                <li>Código aberto disponível para consulta no GitHub.</li>
+            </ul>
+            <div class="tags">
+                <span>Algoritmos</span>
+                <span>Lógica</span>
+                <span>Estruturas de Dados</span>
+            </div>
+            <div class="modal-actions">
+                <a href="https://github.com/ViniciusDiorio/NumberOrder" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    Ir ao projeto ↗
+                </a>
             </div>
         </div>
+    </dialog>
 
-
-    </div>
-</section>
-
-
-    
-<!-- Contatos -->
-<section class="contacts-section ancor" id="contatos" >
-    <h2 class="section-title">Contatos</h2>
-    <div class="contacts-container">
-        <div class="contact-item">
-            <div class="icon-wrapper">
-                <a href="mailto:vinicius.diorio@hotmail.com" class="email-link" target="_blank"><img src="ImagensPortfolio/envelope.png" alt="Email"></a>
+    <dialog class="proj-modal" id="modal-agente" aria-labelledby="modal-agente-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <span class="tl-badge">Automação</span>
+                <button type="button" class="modal-close" aria-label="Fechar">✕</button>
             </div>
-            <h3>E-mail</h3>
-            <p>vinicius.diorio@hotmail.com</p>
-        </div>
-        <div class="contact-item">
-            <div class="icon-wrapper">
-                <a href="https://www.linkedin.com/in/viniciusbuzetti" target="_blank"><img src="ImagensPortfolio/linkedin.png" alt="Linkedin"></a>
+            <img src="ImagensPortfolio/AgenteIA.jpeg" alt="Agente IA WhatsApp" class="modal-thumb">
+            <h3 id="modal-agente-title">Agente IA WhatsApp</h3>
+            <p>Fluxo automatizado de atendimento inteligente para agilizar a triagem e o encaminhamento de solicitações em tempo real.</p>
+            <ul class="tl-list">
+                <li>Orquestração de webhooks e respostas automatizadas em tempo real.</li>
+                <li>Integração de fluxo conversacional para agilizar triagem de demandas.</li>
+            </ul>
+            <div class="tags">
+                <span>IA</span>
+                <span>n8n</span>
+                <span>Automação</span>
             </div>
-            <h3>Linkedin</h3>
-            <p>@viniciusbuzetti</p>
-        </div>
-        <div class="contact-item">
-            <div class="icon-wrapper">
-                <a href="https://github.com/ViniciusDiorio" target="_blank"><img src="ImagensPortfolio/github.png" alt="GitHub"></a>
+            <div class="modal-actions">
+                <span class="modal-private">Fluxo privado · automação interna</span>
             </div>
-            <h3>GitHub</h3>
-            <p>@ViniciusDiorio</p>
         </div>
+    </dialog>
 
-    </div>
-</section>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Toast de feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite">E-mail copiado!</div>
+
     <script src="javaScript.js"></script>
 </body>
 </html>
-
-
