@@ -159,8 +159,8 @@
         termOutput.innerHTML = terminalViews[key]
             .map(
                 (item, idx) =>
-                    `<div class="term-line" style="animation-delay:${idx * 90}ms"><span class="prompt">$</span> ${item.cmd}</div>` +
-                    `<div class="term-res${item.ok ? ' ok' : ''}" style="animation-delay:${idx * 90 + 45}ms">${item.res}</div>`
+                    `<div class="term-line" style="animation-delay:${idx * 140}ms"><span class="prompt">$</span> ${item.cmd}</div>` +
+                    `<div class="term-res${item.ok ? ' ok' : ''}" style="animation-delay:${idx * 140 + 70}ms">${item.res}</div>`
             )
             .join('');
     };
@@ -230,7 +230,7 @@
                 card.classList.remove('pop-in');
                 if (show) {
                     card.classList.add('in');
-                    card.style.animationDelay = `${visibleIdx * 28}ms`;
+                    card.style.animationDelay = `${visibleIdx * 55}ms`;
                     void card.offsetWidth;
                     card.classList.add('pop-in');
                     visibleIdx++;
@@ -312,7 +312,7 @@
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+            { threshold: 0.22, rootMargin: '0px 0px -12% 0px' }
         );
         reveals.forEach((el) => io.observe(el));
 
@@ -325,7 +325,7 @@
                     }
                 });
             },
-            { threshold: 0.05 }
+            { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
         );
         sectionsAll.forEach((s) => secIo.observe(s));
 
@@ -335,16 +335,16 @@
                     entries.forEach((entry) => {
                         if (!entry.isIntersecting) return;
                         skillCards.forEach((card, idx) => {
-                            card.style.transitionDelay = `${idx * 35}ms`;
+                            card.style.transitionDelay = `${idx * 65}ms`;
                             card.classList.add('in');
                             setTimeout(() => {
                                 card.style.transitionDelay = '0s';
-                            }, idx * 35 + 500);
+                            }, idx * 65 + 800);
                         });
                         obs.unobserve(entry.target);
                     });
                 },
-                { threshold: 0.1 }
+                { threshold: 0.2, rootMargin: '0px 0px -12% 0px' }
             );
             skillIo.observe(skillsGrid);
         }
