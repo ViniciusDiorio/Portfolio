@@ -942,10 +942,10 @@ img { display: block; max-width: 100%; }
 }
 
 .cred-card {
-    padding: 1.7rem;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.05rem;
 }
 
 .cred-card:hover {
@@ -954,10 +954,28 @@ img { display: block; max-width: 100%; }
 }
 
 .cred-card h3 { font-size: 1.1rem; font-weight: 700; }
-.cred-desc { font-size: 0.9rem; color: var(--text-2); }
-.cred-row { display: flex; flex-direction: column; gap: 0.15rem; }
+.cred-desc { font-size: 0.9rem; color: var(--text-2); line-height: 1.65; }
+
+.cred-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.cred-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    line-height: 1.5;
+}
+
 .cred-row strong { font-size: 0.95rem; }
-.cred-row span { font-size: 0.85rem; color: var(--text-2); }
+.cred-row span { font-size: 0.86rem; color: var(--text-2); }
+
+.cred-card .tags {
+    margin-top: auto;
+    padding-top: 0.35rem;
+}
 
 /* =========================================================
    Contato & Footer
