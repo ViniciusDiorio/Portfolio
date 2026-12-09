@@ -158,9 +158,9 @@
         if (!termOutput || !terminalViews[key]) return;
         termOutput.innerHTML = terminalViews[key]
             .map(
-                (item) =>
-                    `<div class="term-line"><span class="prompt">$</span> ${item.cmd}</div>` +
-                    `<div class="term-res${item.ok ? ' ok' : ''}">${item.res}</div>`
+                (item, idx) =>
+                    `<div class="term-line" style="animation-delay:${idx * 90}ms"><span class="prompt">$</span> ${item.cmd}</div>` +
+                    `<div class="term-res${item.ok ? ' ok' : ''}" style="animation-delay:${idx * 90 + 45}ms">${item.res}</div>`
             )
             .join('');
     };
@@ -173,9 +173,17 @@
     });
 
     /* ---------------------------------------------------------
-       Subtle 3D Tilt on Atuação Cards (Desktop only)
+       Cursor Spotlight on Surface Cards + 3D Tilt (Desktop)
        --------------------------------------------------------- */
     if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.surface-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        });
+
         document.querySelectorAll('.tilt-card').forEach((card) => {
             card.addEventListener('pointermove', (e) => {
                 const r = card.getBoundingClientRect();
@@ -215,9 +223,18 @@
             });
             moveIndicator(btn);
 
+            let visibleIdx = 0;
             skillCards.forEach((card) => {
                 const show = cat === 'all' || card.dataset.cat === cat;
                 card.classList.toggle('is-hidden', !show);
+                card.classList.remove('pop-in');
+                if (show) {
+                    card.classList.add('in');
+                    card.style.animationDelay = `${visibleIdx * 28}ms`;
+                    void card.offsetWidth;
+                    card.classList.add('pop-in');
+                    visibleIdx++;
+                }
             });
         });
     });
@@ -279,9 +296,12 @@
     });
 
     /* ---------------------------------------------------------
-       Scroll Reveal
+       Scroll Reveal + Section Dividers + Skills Stagger Wave
        --------------------------------------------------------- */
     const reveals = document.querySelectorAll('.reveal');
+    const sectionsAll = document.querySelectorAll('.section');
+    const skillsGrid = document.getElementById('skills-grid');
+
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
             (entries, obs) => {
@@ -292,10 +312,45 @@
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
         );
         reveals.forEach((el) => io.observe(el));
+
+        const secIo = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-in');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.05 }
+        );
+        sectionsAll.forEach((s) => secIo.observe(s));
+
+        if (skillsGrid) {
+            const skillIo = new IntersectionObserver(
+                (entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        skillCards.forEach((card, idx) => {
+                            card.style.transitionDelay = `${idx * 35}ms`;
+                            card.classList.add('in');
+                            setTimeout(() => {
+                                card.style.transitionDelay = '0s';
+                            }, idx * 35 + 500);
+                        });
+                        obs.unobserve(entry.target);
+                    });
+                },
+                { threshold: 0.1 }
+            );
+            skillIo.observe(skillsGrid);
+        }
     } else {
         reveals.forEach((el) => el.classList.add('in'));
+        sectionsAll.forEach((s) => s.classList.add('section-in'));
+        skillCards.forEach((c) => c.classList.add('in'));
     }
 })();
