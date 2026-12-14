@@ -10,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="topo">
@@ -63,10 +63,7 @@
              ===================================================== -->
         <section class="hero container">
             <div class="hero-left reveal reveal-left">
-                <div class="hero-tag">
-                    <span class="tag-dot" aria-hidden="true"></span>
-                    <span>Ciência da Computação · 8º semestre</span>
-                </div>
+                <p class="hero-eyebrow">Ciência da Computação · 8º semestre</p>
 
                 <h1 class="hero-title">
                     Vinicius<br>
@@ -80,7 +77,7 @@
                 </div>
 
                 <p class="hero-desc">
-                    Suporte, infraestrutura de TI e automações voltadas à estabilidade operacional e à otimização de rotinas.
+                    Suporte de TI, manutenção de servidores e automação de rotinas em ambientes corporativos.
                 </p>
 
                 <div class="hero-cta">
@@ -128,9 +125,7 @@
             <div class="hero-right reveal reveal-right reveal-d1">
                 <div class="terminal" aria-label="Terminal interativo de apresentação">
                     <div class="terminal-bar">
-                        <div class="term-dots" aria-hidden="true">
-                            <span></span><span></span><span></span>
-                        </div>
+                        <span class="term-session">pts/0</span>
                         <span class="term-name">vinicius@linux: ~</span>
                         <span class="term-badge">bash</span>
                     </div>
@@ -155,7 +150,7 @@
         </section>
 
         <!-- =====================================================
-             ATUAÇÃO — 3 Cards Padronizados com Tilt 3D
+             ATUAÇÃO — Layout Assimétrico com Tilt 3D
              ===================================================== -->
         <section class="section container" id="atuacao">
             <div class="sec-head reveal">
@@ -164,36 +159,32 @@
             </div>
 
             <div class="pillars-grid">
-                <article class="surface-card pillar-card tilt-card reveal reveal-pop">
+                <article class="surface-card pillar-card pillar-lead tilt-card reveal reveal-pop">
                     <div class="pillar-top">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                                <path d="M8 21h8"/>
-                                <path d="M12 17v4"/>
-                                <path d="m7 9 2 2-2 2"/>
-                                <path d="M12 13h4"/>
-                            </svg>
-                        </div>
                         <span class="pillar-index">01</span>
+                        <svg class="pillar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8"/>
+                            <path d="M12 17v4"/>
+                            <path d="m7 9 2 2-2 2"/>
+                            <path d="M12 13h4"/>
+                        </svg>
                     </div>
                     <h3>Suporte & Sistemas</h3>
-                    <p>Administração e diagnóstico de sistemas operacionais, análise de logs e sustentação de redes corporativas.</p>
+                    <p>Administração e diagnóstico de sistemas operacionais, análise de logs e sustentação de redes corporativas no dia a dia de produção.</p>
                 </article>
 
                 <article class="surface-card pillar-card tilt-card reveal reveal-pop reveal-d1">
                     <div class="pillar-top">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="3" width="20" height="7" rx="2"/>
-                                <rect x="2" y="14" width="20" height="7" rx="2"/>
-                                <circle cx="6.5" cy="6.5" r="1" fill="currentColor"/>
-                                <circle cx="6.5" cy="17.5" r="1" fill="currentColor"/>
-                                <path d="M11 6.5h6"/>
-                                <path d="M11 17.5h6"/>
-                            </svg>
-                        </div>
                         <span class="pillar-index">02</span>
+                        <svg class="pillar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="7" rx="2"/>
+                            <rect x="2" y="14" width="20" height="7" rx="2"/>
+                            <circle cx="6.5" cy="6.5" r="1" fill="currentColor"/>
+                            <circle cx="6.5" cy="17.5" r="1" fill="currentColor"/>
+                            <path d="M11 6.5h6"/>
+                            <path d="M11 17.5h6"/>
+                        </svg>
                     </div>
                     <h3>Infraestrutura & Servidores</h3>
                     <p>Manutenção preventiva e corretiva de servidores, ambientes em containers e monitoramento contínuo de ativos.</p>
@@ -201,17 +192,15 @@
 
                 <article class="surface-card pillar-card tilt-card reveal reveal-pop reveal-d2">
                     <div class="pillar-top">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m18 16 4-4-4-4"/>
-                                <path d="m6 8-4 4 4 4"/>
-                                <path d="m14.5 4-5 16"/>
-                            </svg>
-                        </div>
                         <span class="pillar-index">03</span>
+                        <svg class="pillar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m18 16 4-4-4-4"/>
+                            <path d="m6 8-4 4 4 4"/>
+                            <path d="m14.5 4-5 16"/>
+                        </svg>
                     </div>
                     <h3>Código & Automação</h3>
-                    <p>Desenvolvimento de aplicações e rotinas automatizadas para agilizar operações e reduzir falhas recorrentes.</p>
+                    <p>Criação de aplicações internas e rotinas automatizadas para eliminar tarefas manuais repetitivas na operação de TI.</p>
                 </article>
             </div>
         </section>
@@ -263,9 +252,8 @@
                         <h3>Auxiliar Técnico · ex-Estagiário</h3>
                         <p class="tl-company">DJ Locação</p>
                         <ul class="tl-list">
-                            <li>Suporte técnico presencial e diagnóstico em clientes empresariais.</li>
-                            <li>Configuração, montagem e manutenção de computadores, notebooks, totens e equipamentos de rede.</li>
-                            <li>Otimização das rotinas de laboratório e expedição, reduzindo o tempo de resposta aos clientes.</li>
+                            <li>Suporte técnico presencial, configuração e manutenção de computadores, notebooks, totens e equipamentos de rede em clientes empresariais.</li>
+                            <li>Organização das rotinas de laboratório e expedição para reduzir o tempo de atendimento e entrega de equipamentos.</li>
                         </ul>
                         <div class="tags">
                             <span>Suporte Presencial</span>
@@ -482,7 +470,7 @@
         </section>
 
         <!-- =====================================================
-             PROJETOS — Todos abrem Modal de Detalhes + Botão Ir ao Projeto
+             PROJETOS — Lista Editorial Interativa com Prévia Real
              ===================================================== -->
         <section class="section container" id="projetos">
             <div class="sec-head reveal">
@@ -490,22 +478,17 @@
                 <h2 class="sec-title">Projetos</h2>
             </div>
 
-            <div class="projects-grid">
+            <div class="projects-list">
                 <!-- Projeto 1 -->
-                <button type="button" class="surface-card project-card shine-card reveal" data-modal="modal-monitor">
-                    <div class="proj-cover proj-cover-code" aria-hidden="true">
-                        <div class="code-preview">
-                            <span>01</span> <em># limpeza preventiva &amp; monitor</em><br>
-                            <span>02</span> <b>pipeline</b> --check export_video<br>
-                            <span>03</span> <b>cleanup</b> --schedule auto<br>
-                            <span>04</span> <strong class="code-ok">STATUS: 0 DOWNTIME</strong>
+                <button type="button" class="surface-card project-row shine-card reveal" data-modal="modal-monitor">
+                    <div class="proj-body">
+                        <div class="proj-meta">
+                            <span class="proj-num">01</span>
+                            <span class="proj-kind kind-internal">Projeto Interno</span>
                         </div>
-                        <span class="proj-pill pill-internal">Projeto Interno</span>
-                    </div>
-                    <div class="proj-info">
                         <h3>Monitoramento Web & Servidores</h3>
-                        <p>Automação de limpeza preventiva e monitoramento de exportação de vídeo em produção.</p>
-                        <div class="proj-footer">
+                        <p>Automação de limpeza preventiva e acompanhamento contínuo de processos de exportação de vídeo em produção.</p>
+                        <div class="proj-bottom">
                             <div class="tags">
                                 <span>Python</span>
                                 <span>Full-Stack</span>
@@ -514,18 +497,32 @@
                             <span class="proj-more">Ver detalhes →</span>
                         </div>
                     </div>
+                    <div class="proj-specs" aria-hidden="true">
+                        <div class="spec-item">
+                            <span class="spec-key">Ambiente</span>
+                            <span class="spec-val">Servidores Linux em produção</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-key">Escopo</span>
+                            <span class="spec-val">Limpeza preventiva &amp; monitor web</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-key">Acesso</span>
+                            <span class="spec-val">Repositório privado</span>
+                        </div>
+                    </div>
                 </button>
 
                 <!-- Projeto 2 -->
-                <button type="button" class="surface-card project-card shine-card reveal reveal-d1" data-modal="modal-biometric">
-                    <div class="proj-cover">
-                        <img src="ImagensPortfolio/BiometricAuthentication.jpeg" alt="Biometric Authentication" loading="lazy" decoding="async">
-                        <span class="proj-pill">GitHub</span>
-                    </div>
-                    <div class="proj-info">
+                <button type="button" class="surface-card project-row shine-card reveal" data-modal="modal-biometric">
+                    <div class="proj-body">
+                        <div class="proj-meta">
+                            <span class="proj-num">02</span>
+                            <span class="proj-kind">GitHub</span>
+                        </div>
                         <h3>Biometric Authentication</h3>
-                        <p>Autenticação biométrica e controle de acesso seguro para validação de identidade.</p>
-                        <div class="proj-footer">
+                        <p>Aplicação de autenticação biométrica e controle de acesso para validação de identidade em sistemas.</p>
+                        <div class="proj-bottom">
                             <div class="tags">
                                 <span>Segurança</span>
                                 <span>Biometria</span>
@@ -534,18 +531,21 @@
                             <span class="proj-more">Ver detalhes →</span>
                         </div>
                     </div>
+                    <div class="proj-media">
+                        <img src="ImagensPortfolio/BiometricAuthentication.jpeg" alt="Biometric Authentication" loading="lazy" decoding="async">
+                    </div>
                 </button>
 
                 <!-- Projeto 3 -->
-                <button type="button" class="surface-card project-card shine-card reveal reveal-d2" data-modal="modal-flappy">
-                    <div class="proj-cover">
-                        <img src="ImagensPortfolio/Flappy World.jpeg" alt="Flappy World" loading="lazy" decoding="async">
-                        <span class="proj-pill">GitHub</span>
-                    </div>
-                    <div class="proj-info">
+                <button type="button" class="surface-card project-row shine-card reveal" data-modal="modal-flappy">
+                    <div class="proj-body">
+                        <div class="proj-meta">
+                            <span class="proj-num">03</span>
+                            <span class="proj-kind">GitHub</span>
+                        </div>
                         <h3>Flappy World</h3>
-                        <p>Jogo 2D interativo com física de colisão e pontuação dinâmica.</p>
-                        <div class="proj-footer">
+                        <p>Jogo 2D interativo com física de colisão, controle de loop gráfico e pontuação dinâmica.</p>
+                        <div class="proj-bottom">
                             <div class="tags">
                                 <span>Game Dev</span>
                                 <span>POO</span>
@@ -553,18 +553,21 @@
                             <span class="proj-more">Ver detalhes →</span>
                         </div>
                     </div>
+                    <div class="proj-media">
+                        <img src="ImagensPortfolio/Flappy World.jpeg" alt="Flappy World" loading="lazy" decoding="async">
+                    </div>
                 </button>
 
                 <!-- Projeto 4 -->
-                <button type="button" class="surface-card project-card shine-card reveal" data-modal="modal-number">
-                    <div class="proj-cover">
-                        <img src="ImagensPortfolio/NumberOrder.jpeg" alt="Number Order" loading="lazy" decoding="async">
-                        <span class="proj-pill">GitHub</span>
-                    </div>
-                    <div class="proj-info">
+                <button type="button" class="surface-card project-row shine-card reveal" data-modal="modal-number">
+                    <div class="proj-body">
+                        <div class="proj-meta">
+                            <span class="proj-num">04</span>
+                            <span class="proj-kind">GitHub</span>
+                        </div>
                         <h3>Number Order</h3>
-                        <p>Aplicação de ordenação numérica focada em lógica e estruturas de dados.</p>
-                        <div class="proj-footer">
+                        <p>Aplicação de ordenação numérica focada em lógica, validação de entradas e estruturas de dados.</p>
+                        <div class="proj-bottom">
                             <div class="tags">
                                 <span>Algoritmos</span>
                                 <span>Lógica</span>
@@ -572,18 +575,21 @@
                             <span class="proj-more">Ver detalhes →</span>
                         </div>
                     </div>
+                    <div class="proj-media">
+                        <img src="ImagensPortfolio/NumberOrder.jpeg" alt="Number Order" loading="lazy" decoding="async">
+                    </div>
                 </button>
 
                 <!-- Projeto 5 -->
-                <button type="button" class="surface-card project-card shine-card reveal reveal-d1" data-modal="modal-agente">
-                    <div class="proj-cover">
-                        <img src="ImagensPortfolio/AgenteIA.jpeg" alt="Agente IA WhatsApp" loading="lazy" decoding="async">
-                        <span class="proj-pill pill-internal">Automação</span>
-                    </div>
-                    <div class="proj-info">
+                <button type="button" class="surface-card project-row shine-card reveal" data-modal="modal-agente">
+                    <div class="proj-body">
+                        <div class="proj-meta">
+                            <span class="proj-num">05</span>
+                            <span class="proj-kind kind-internal">Automação</span>
+                        </div>
                         <h3>Agente IA WhatsApp</h3>
-                        <p>Fluxo automatizado de atendimento inteligente com IA e orquestração.</p>
-                        <div class="proj-footer">
+                        <p>Fluxo automatizado de atendimento com webhooks e orquestração para triagem de solicitações.</p>
+                        <div class="proj-bottom">
                             <div class="tags">
                                 <span>IA</span>
                                 <span>n8n</span>
@@ -591,6 +597,9 @@
                             </div>
                             <span class="proj-more">Ver detalhes →</span>
                         </div>
+                    </div>
+                    <div class="proj-media">
+                        <img src="ImagensPortfolio/AgenteIA.jpeg" alt="Agente IA WhatsApp" loading="lazy" decoding="async">
                     </div>
                 </button>
             </div>
@@ -607,8 +616,9 @@
 
             <div class="creds-grid">
                 <article class="surface-card cred-card reveal reveal-left">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="cred-head">
+                        <span class="cred-label">01 · Graduação</span>
+                        <svg class="cred-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
                         </svg>
                     </div>
@@ -631,8 +641,9 @@
                 </article>
 
                 <article class="surface-card cred-card reveal reveal-right reveal-d1">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="cred-head">
+                        <span class="cred-label">02 · Segurança</span>
+                        <svg class="cred-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
                         </svg>
                     </div>
@@ -646,8 +657,9 @@
                 </article>
 
                 <article class="surface-card cred-card reveal reveal-left">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="cred-head">
+                        <span class="cred-label">03 · Extensão</span>
+                        <svg class="cred-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
                         </svg>
                     </div>
@@ -663,8 +675,9 @@
                 </article>
 
                 <article class="surface-card cred-card reveal reveal-right reveal-d1">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="cred-head">
+                        <span class="cred-label">04 · Idioma</span>
+                        <svg class="cred-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                         </svg>
                     </div>
