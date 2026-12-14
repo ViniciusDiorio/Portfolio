@@ -230,7 +230,7 @@
                 card.classList.remove('pop-in');
                 if (show) {
                     card.classList.add('in');
-                    card.style.animationDelay = `${visibleIdx * 55}ms`;
+                    card.style.animationDelay = `${visibleIdx * 35}ms`;
                     void card.offsetWidth;
                     card.classList.add('pop-in');
                     visibleIdx++;
